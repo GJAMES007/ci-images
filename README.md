@@ -16,7 +16,7 @@ versions from the git tags.  For now, when new versions come out, I just edit th
 GitLab web UI.
 --->
 
-* [Python 3.14.0a2](https://www.python.org/downloads/release/python-314a2/)
+* [Python 3.14.0a3](https://www.python.org/downloads/release/python-314a3/)
 * [Python 3.13.1](https://www.python.org/downloads/release/python-3131/)
 * [Python 3.12.8](https://www.python.org/downloads/release/python-3128/)
 * [Python 3.11.11](https://www.python.org/downloads/release/python-31111/)
