@@ -17,8 +17,8 @@ GitLab web UI.
 --->
 
 * [Python 3.14.0a4](https://www.python.org/downloads/release/python-314a4/)
-* [Python 3.13.1](https://www.python.org/downloads/release/python-3131/)
-* [Python 3.12.8](https://www.python.org/downloads/release/python-3128/)
+* [Python 3.13.2](https://www.python.org/downloads/release/python-3132/)
+* [Python 3.12.9](https://www.python.org/downloads/release/python-3129/)
 * [Python 3.11.11](https://www.python.org/downloads/release/python-31111/)
 * [Python 3.10.16](https://www.python.org/downloads/release/python-31016/)
 * [Python 3.9.21](https://www.python.org/downloads/release/python-3921/)
