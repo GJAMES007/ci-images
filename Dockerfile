@@ -43,4 +43,4 @@ USER runner
 WORKDIR /home/runner
 
 # Install uv into /usr/local for convenience: https://docs.astral.sh/uv/
-curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="/usr/local/bin" sh
+RUN curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="/usr/local/bin" sh
