@@ -38,9 +38,9 @@ RUN ./usr/local/bin/get_versions.py && ./usr/local/bin/get-pythons.sh > /dev/nul
 RUN python3.12 -m pip install mypy codecov tox pipx
 RUN mv versions.txt /usr/local/bin/versions.txt
 
-# Install uv into /usr/local for convenience: https://docs.astral.sh/uv/
-curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="/usr/local/bin" sh
-
 # Switch to runner user and set the workdir.
 USER runner
 WORKDIR /home/runner
+
+# Install uv into /usr/local for convenience: https://docs.astral.sh/uv/
+curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="/usr/local/bin" sh
