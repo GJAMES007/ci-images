@@ -33,6 +33,7 @@ test-active:
         - docker run $CONTAINER_ACTIVE_TEST tox --version
         - docker run $CONTAINER_ACTIVE_TEST mypy --version
         - docker run $CONTAINER_ACTIVE_TEST pipx --version
+        - docker run $CONTAINER_ACTIVE_TEST uv --version
 
 release-image:
     stage: release
