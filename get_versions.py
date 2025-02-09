@@ -16,7 +16,8 @@ from packaging import version as pkg_version
 
 
 # For production.
-SERIES = ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
+#SERIES = ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
+SERIES = ['3.9']
 
 # Versions for which there hasn't been even an alpha release.
 #PRE_RELEASE = '3.14.0a0'
