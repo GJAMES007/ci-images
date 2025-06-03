@@ -17,11 +17,11 @@ GitLab web UI.
 --->
 
 * [Python 3.14.0b2](https://www.python.org/downloads/release/python-314b2/)
-* [Python 3.13.3](https://www.python.org/downloads/release/python-3133/)
-* [Python 3.12.10](https://www.python.org/downloads/release/python-31210/)
-* [Python 3.11.12](https://www.python.org/downloads/release/python-31112/)
-* [Python 3.10.17](https://www.python.org/downloads/release/python-31017/)
-* [Python 3.9.22](https://www.python.org/downloads/release/python-3922/)
+* [Python 3.13.4](https://www.python.org/downloads/release/python-3134/)
+* [Python 3.12.11](https://www.python.org/downloads/release/python-31211/)
+* [Python 3.11.13](https://www.python.org/downloads/release/python-31113/)
+* [Python 3.10.18](https://www.python.org/downloads/release/python-31018/)
+* [Python 3.9.23](https://www.python.org/downloads/release/python-3923)
 
 # Python executables
 
