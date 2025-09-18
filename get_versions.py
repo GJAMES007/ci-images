@@ -12,6 +12,7 @@ import urllib.request
 
 from datetime import date
 from enum import Enum
+from operator import itemgetter
 from packaging import version as pkg_version
 
 
@@ -90,7 +91,7 @@ def main():
 
     with open('versions.txt', 'w') as fd:
         # Build latest to oldest, primarily for better testing of the new free-threading builds.
-        for key, value in reversed(latest_versions.items()):
+        for key, value in sorted(latest_versions.items(), key=itemgetter(1), reverse=True):
             if not value.is_prerelease:
                 if (eol := version_eols.get(key)) is None:
                     print(f'No EOL data for {key}... assume active')
