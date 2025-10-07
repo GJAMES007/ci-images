@@ -21,12 +21,13 @@ SERIES = ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
 
 # Versions which are in pre-release phase, but for which at least one tag (likely a0) has been
 # created.  Before the first tag, enable the git build recipe in get-pythons.sh.  Be sure to disable
-# that before enabling PRE_RELEASE.
+# that before enabling PRE_RELEASE.  Also check the test_pythons.py script.
+
 #PRE_RELEASE = '3.15.0a0'
 PRE_RELEASE = None
 
-# For testing.  This should match Dockerfile apt version of Python.
-SERIES = ['3.12']
+# For testing.
+SERIES = ['3.14']
 
 
 class Auto(Enum):

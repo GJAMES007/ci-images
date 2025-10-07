@@ -54,6 +54,8 @@ done <versions.txt
 #
 # https://gitlab.com/python-devs/ci-images/-/issues/24
 #
+# NOTE: If you disable this section, you should also disable the hack in test_pythons.py for testing
+# the git checkout version.
 cd  /tmp/
 wget -q https://github.com/python/cpython/archive/main.zip
 unzip -qq main.zip

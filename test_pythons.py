@@ -28,7 +28,16 @@ with open('/usr/local/bin/versions.txt', encoding='utf-8') as fp:
             version, series = words
         major, minor = series.split('.')[:2]
         testables[f'python{major}.{minor}'] = f'Python {version}'
+        if int(minor) > 13:
+            # Test free-threading versions
+            testables[f'python{major}.{minor}t'] = f'Python {version}'
 
+
+# Before the first alpha release, you've probably enabled downloading and installing the latest git
+# snapshot from get-pythons.sh.  This adds that version to the testing matrix, because we can't
+# really determine it programmatically.
+testables['python3.15'] = 'Python 3.15'
+testables['python3.15t'] = 'Python 3.15'
 
 FAIL = []
 PASS = []
