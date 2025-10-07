@@ -46,11 +46,11 @@ done <versions.txt
 
 # Get and install Python rolling devel from the latest git install.
 #
-# 2022-11-07(warsaw): This isn't very reliable.  During the alpha release
-# cycle, both the `main` branch and the downloaded tarball install `python3.N`
-# executables, but with incompatible -V output.  And the tarball actually
-# overrides the release branch.  Since very few people actually test against
-# alpha releases, it's not likely worth it.
+# 2022-11-07(warsaw): This isn't very reliable.  During the alpha release cycle, both the `main`
+# branch and the downloaded tarball install `python3.N` executables, but with incompatible -V
+# output.  And the tarball actually overrides the release branch.  Since very few people actually
+# test against alpha releases, it's really only worth doing before the first alpha tag of a new
+# release.
 #
 # https://gitlab.com/python-devs/ci-images/-/issues/24
 #
