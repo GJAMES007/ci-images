@@ -46,23 +46,25 @@ done <versions.txt
 
 # Get and install Python rolling devel from the latest git install.
 #
-# 2022-11-07(warsaw): This isn't very reliable.  During the alpha release
-# cycle, both the `main` branch and the downloaded tarball install `python3.N`
-# executables, but with incompatible -V output.  And the tarball actually
-# overrides the release branch.  Since very few people actually test against
-# alpha releases, it's not likely worth it.
+# 2022-11-07(warsaw): This isn't very reliable.  During the alpha release cycle, both the `main`
+# branch and the downloaded tarball install `python3.N` executables, but with incompatible -V
+# output.  And the tarball actually overrides the release branch.  Since very few people actually
+# test against alpha releases, it's really only worth doing before the first alpha tag of a new
+# release.
 #
 # https://gitlab.com/python-devs/ci-images/-/issues/24
 #
-# cd  /tmp/
-# wget -q https://github.com/python/cpython/archive/main.zip
-# unzip -qq main.zip
-# cd /tmp/cpython-main
-# ./configure -C && make -j4 && make -j4 altinstall
-# make distclean
-# ./configure -C --disable-gil && make -j4 && make -j4 altinstall
-# # # Remove the git clone.
-# rm -r /tmp/cpython-main && rm /tmp/main.zip
+# NOTE: If you disable this section, you should also disable the hack in test_pythons.py for testing
+# the git checkout version.
+cd  /tmp/
+wget -q https://github.com/python/cpython/archive/main.zip
+unzip -qq main.zip
+cd /tmp/cpython-main
+./configure -C && make -j4 && make -j4 altinstall
+make distclean
+./configure -C --disable-gil && make -j4 && make -j4 altinstall
+# # Remove the git clone.
+rm -r /tmp/cpython-main && rm /tmp/main.zip
 
 # After we have installed all the things, we cleanup tests and unused files
 # like .pyc and .pyo

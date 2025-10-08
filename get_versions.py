@@ -19,12 +19,15 @@ from packaging import version as pkg_version
 # For production.
 SERIES = ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
 
-# Versions for which there hasn't been even an alpha release.
-#PRE_RELEASE = '3.14.0a0'
+# Versions which are in pre-release phase, but for which at least one tag (likely a0) has been
+# created.  Before the first tag, enable the git build recipe in get-pythons.sh.  Be sure to disable
+# that before enabling PRE_RELEASE.  Also check the test_pythons.py script.
+
+#PRE_RELEASE = '3.15.0a0'
 PRE_RELEASE = None
 
-# For testing.  This should match Dockerfile app version of Python.
-#SERIES = ['3.10']
+# For testing.
+#SERIES = ['3.14']
 
 
 class Auto(Enum):
