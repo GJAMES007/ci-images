@@ -16,8 +16,9 @@ versions from the git tags.  For now, when new versions come out, I just edit th
 GitLab web UI.
 --->
 
-* [Python 3.14.0rc3](https://www.python.org/downloads/release/python-314rc3/)
-* [Python 3.13.7](https://www.python.org/downloads/release/python-3137/)
+* Python 3.15.0a0 (pre-alpha from [git head](https://github.com/python/cpython/tree/main))
+* [Python 3.14.0](https://www.python.org/downloads/release/python-314/)
+* [Python 3.13.8](https://www.python.org/downloads/release/python-3138/)
 * [Python 3.12.11](https://www.python.org/downloads/release/python-31211/)
 * [Python 3.11.13](https://www.python.org/downloads/release/python-31113/)
 * [Python 3.10.18](https://www.python.org/downloads/release/python-31018/)
@@ -29,16 +30,22 @@ Each supported Python version can be invoked directly using the `pythonX.Y` exec
 parallel in `/usr/local/bin` (generally on `$PATH`).  For example:
 
 ```
-$ python3.12 -V
+$ python3.14 -V
 ```
 
-As of Python 3.13, both the standard build and the [free-threading (a.k.a. "No
-GIL")](https://py-free-threading.github.io/) binaries are available.  The
-free-threading binary has a `t` at the end, e.g.
+For Python 3.13 and beyond, both the standard build and the [free-threading (a.k.a. "No
+GIL")](https://py-free-threading.github.io/) binaries are available.  The free-threading binary has a `t` at
+the end, e.g.
 
 ```
-$ python3.13t -V
+$ python3.14t -V
 ```
+
+# Other tools
+
+A number of additional Ubuntu packages are installed by default, as well as the latest version of
+[uv](https://docs.astral.sh/uv/).  See the
+[Dockerfile](https://gitlab.com/python-devs/ci-images/-/blob/main/Dockerfile) for details.
 
 # Using the image
 
