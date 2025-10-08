@@ -35,7 +35,6 @@ RUN apt -qq -o=Dpkg::Use-Pty=0 update && \
 
 # Get and install all versions of Python.
 RUN ./usr/local/bin/get_versions.py && ./usr/local/bin/get-pythons.sh > /dev/null
-RUN pipx install mypy codecov tox
 RUN mv versions.txt /usr/local/bin/versions.txt
 
 # Install uv into /usr/local for convenience: https://docs.astral.sh/uv/
