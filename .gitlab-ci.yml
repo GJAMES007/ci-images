@@ -30,8 +30,6 @@ test-active:
     script:
         - docker pull $CONTAINER_ACTIVE_TEST
         - docker run $CONTAINER_ACTIVE_TEST /usr/local/bin/test_pythons.py
-        - docker run $CONTAINER_ACTIVE_TEST tox --version
-        - docker run $CONTAINER_ACTIVE_TEST mypy --version
         - docker run $CONTAINER_ACTIVE_TEST pipx --version
         - docker run $CONTAINER_ACTIVE_TEST uv --version
 
