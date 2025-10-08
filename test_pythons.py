@@ -35,7 +35,7 @@ with open('/usr/local/bin/versions.txt', encoding='utf-8') as fp:
             version, series = words
         major, minor = series.split('.')[:2]
         testables[f'python{major}.{minor}'] = f'Python {version}'
-        if int(minor) > 13:
+        if int(minor) >= 13:
             # Test free-threading versions
             testables[f'python{major}.{minor}t'] = f'Python {version}'
 
