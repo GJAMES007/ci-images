@@ -19,10 +19,10 @@ GitLab web UI.
 * Python 3.15.0a0 (pre-alpha from [git head](https://github.com/python/cpython/tree/main))
 * [Python 3.14.0](https://www.python.org/downloads/release/python-314/)
 * [Python 3.13.8](https://www.python.org/downloads/release/python-3138/)
-* [Python 3.12.11](https://www.python.org/downloads/release/python-31211/)
-* [Python 3.11.13](https://www.python.org/downloads/release/python-31113/)
-* [Python 3.10.18](https://www.python.org/downloads/release/python-31018/)
-* [Python 3.9.23](https://www.python.org/downloads/release/python-3923)
+* [Python 3.12.12](https://www.python.org/downloads/release/python-31212/)
+* [Python 3.11.14](https://www.python.org/downloads/release/python-31114/)
+* [Python 3.10.19](https://www.python.org/downloads/release/python-31019/)
+* [Python 3.9.24](https://www.python.org/downloads/release/python-3924)
 
 # Python executables
 
