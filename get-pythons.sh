@@ -2,6 +2,8 @@
 
 set -ex
 
+PREALPHA_FROM_GIT=false
+
 cleanup_after_install () {
     find /usr/local -depth -type d -a  -name test -o -name tests -o  -type f -a -name '*.pyc' -o -name '*.pyo' -exec rm -rf '{}' +
     rm -rf /usr/src/python
@@ -56,15 +58,17 @@ done <versions.txt
 #
 # NOTE: If you disable this section, you should also disable the hack in test_pythons.py for testing
 # the git checkout version.
-cd  /tmp/
-wget -q https://github.com/python/cpython/archive/main.zip
-unzip -qq main.zip
-cd /tmp/cpython-main
-./configure -C && make -j4 && make -j4 altinstall
-make distclean
-./configure -C --disable-gil && make -j4 && make -j4 altinstall
-# # Remove the git clone.
-rm -r /tmp/cpython-main && rm /tmp/main.zip
+if [ "$PREALPHA_FROM_GIT" = "true" ]; then
+    cd  /tmp/
+    wget -q https://github.com/python/cpython/archive/main.zip
+    unzip -qq main.zip
+    cd /tmp/cpython-main
+    ./configure -C && make -j4 && make -j4 altinstall
+    make distclean
+    ./configure -C --disable-gil && make -j4 && make -j4 altinstall
+    # # Remove the git clone.
+    rm -r /tmp/cpython-main && rm /tmp/main.zip
+fi
 
 # After we have installed all the things, we cleanup tests and unused files
 # like .pyc and .pyo

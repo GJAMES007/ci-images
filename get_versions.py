@@ -23,8 +23,8 @@ SERIES = ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
 # created.  Before the first tag, enable the git build recipe in get-pythons.sh.  Be sure to disable
 # that before enabling PRE_RELEASE.  Also check the test_pythons.py script.
 
-#PRE_RELEASE = '3.15.0a0'
-PRE_RELEASE = None
+PRE_RELEASE = '3.15.0a1'
+#PRE_RELEASE = None
 
 # For testing.
 #SERIES = ['3.14']
@@ -110,5 +110,5 @@ def main():
                 print(value, file=fd)
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()
