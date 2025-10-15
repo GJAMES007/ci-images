@@ -5,7 +5,14 @@ import pprint
 import subprocess
 
 
-testables = {}
+testables = {
+    # Before the first alpha release, you've probably enabled downloading and installing the latest
+    # git snapshot from get-pythons.sh.  This adds that version to the testing matrix, because we
+    # can't really determine it programmatically.
+    ## 'python3.15': 'Python 3.15.0a0',
+    ## 'python3.15t': 'Python 3.15.0a0',
+}
+
 
 with open('/usr/local/bin/versions.txt', encoding='utf-8') as fp:
     # Each line will contain either one entry, in which case that's the exact
@@ -13,8 +20,8 @@ with open('/usr/local/bin/versions.txt', encoding='utf-8') as fp:
     # exact version and the second word is the series.  This latter is mostly
     # to handle pre-release versions.  E.g.
     #
-    # 3.9.6
-    # 3.12.0rc1 3.12.0
+    # 3.X.Y
+    # 3.X.YbZ 3.X.Y
     #
     # What we want is the major.minor version so we can invoke the
     # interpreter, and the value that will be returned by `pythonX.Y -V`.
@@ -28,6 +35,9 @@ with open('/usr/local/bin/versions.txt', encoding='utf-8') as fp:
             version, series = words
         major, minor = series.split('.')[:2]
         testables[f'python{major}.{minor}'] = f'Python {version}'
+        if int(minor) >= 13:
+            # Test free-threading versions
+            testables[f'python{major}.{minor}t'] = f'Python {version}'
 
 
 FAIL = []
@@ -38,8 +48,7 @@ VERSIONS = {}
 
 for exe, output in testables.items():
     proc = subprocess.run([exe, '-V'], capture_output=True, text=True)
-    # Python 2.7 prints its version string to stderr, Python 3 to stdout.
-    version = proc.stdout.strip() + proc.stderr.strip()
+    version = proc.stdout.strip()
     if proc.returncode != 0:
         FAIL.append(exe)
         OUTPUTS[exe] = version
