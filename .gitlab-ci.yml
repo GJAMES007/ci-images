@@ -45,7 +45,7 @@ release-image:
     only:
         - main
 
-test-readme:
+sync-readme:
     stage: test
     needs: []
     services: []
@@ -54,6 +54,6 @@ test-readme:
     script:
         - apk add git
         - pip install packaging
-        - SERIES=active ./get_versions.py
+        - ./get_versions.py
         - ./sync_readme.py
         - git diff --exit-code

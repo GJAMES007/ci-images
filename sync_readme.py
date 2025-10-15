@@ -2,7 +2,7 @@
 
 """Synchronize the README.md with the list of active versions.
 
-Updates Python versions listed in README.md from 'versions.txt' (output from `get_versions.py`.
+Updates Python versions listed in README.md from ``versions.txt`` (output from ``get_versions.py``).
 """
 
 import os
@@ -12,7 +12,8 @@ from packaging import version as pkg_version
 
 versions = []
 
-with open('/usr/local/bin/versions.txt', encoding='utf-8') as fp:
+# The GitLab action will leave versions.txt in the current directory.
+with open('versions.txt', encoding='utf-8') as fp:
     for line in fp.read().splitlines():
         words = line.split()
         versions.append(words[0])
