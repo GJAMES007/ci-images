@@ -1,49 +1,49 @@
 #!/usr/bin/env python3
 
-"""Synchronise README.
+"""Synchronize the README.md with the list of active versions.
 
-Updates Python versions listed in README from 'versions.txt' (output
-from `get_versions.py`.
+Updates Python versions listed in README.md from 'versions.txt' (output from `get_versions.py`.
 """
 
 import os
 
 from packaging import version as pkg_version
 
-with open('versions.txt', 'r') as fp:
-    versions_text = fp.read()
 
 versions = []
-for line in versions_text.splitlines():
-    words = line.split()
-    versions.append(words[0])
+
+with open('/usr/local/bin/versions.txt', encoding='utf-8') as fp:
+    for line in fp.read().splitlines():
+        words = line.split()
+        versions.append(words[0])
+
 versions.sort(key=pkg_version.parse, reverse=True)
 
-versions_lines = ['']
-for version in versions:
-    version_id = version.replace('.', '')
-    versions_lines.append(
-        f'* [Python {version}]'
-        f'(https://www.python.org/downloads/release/python-{version_id}/)'
-    )
-versions_lines.append('')
-versions_lines.append('')
-versions_text = '\n'.join(versions_lines)
 
-with open('README.md', 'r') as fp, open('README.md.swap', 'w') as fpo:
-    for line in fp:
-        fpo.write(line)
-        if line == '<!-- BEGIN VERSIONS -->\n':
-            break
+with (
+    open('README.md', encoding='utf-8') as fp_in,
+    open('README.md.out', 'w', encoding='utf-8') as fp_out
+):
+    for line in fp_in:
+        fp_out.write(line)
+        if line != '<!-- BEGIN VERSIONS -->\n':
+            continue
 
-    fpo.write(versions_text)
+        print(file=fp_out)
 
-    for line in fp:
-        if line == '<!-- END VERSIONS -->\n':
-            fpo.write(line)
-            break
+        for version in versions:
+            version_id = version.replace('.', '')
+            print(
+                f'* [Python {version}]'
+                f'(https://www.python.org/downloads/release/python-{version_id}/)',
+                file=fp_out
+            )
 
-    for line in fp:
-        fpo.write(line)
+        print('\n<!-- END VERSIONS -->', file=fp_out)
 
-os.rename('README.md.swap', 'README.md')
+        for line in fp_in:
+            if line == '<!-- END VERSIONS -->\n':
+                break
+
+
+os.rename('README.md.out', 'README.md')
