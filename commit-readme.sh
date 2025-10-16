@@ -25,7 +25,7 @@ curl -s --request POST \
 git config --global user.email "$GITLAB_USER_EMAIL"
 git config --global user.name "$GITLAB_USER_NAME"
 git add README.md
-git commit -m "Updated README.md file from $JOB_NAME CI job"
+git commit -m "CI job $GITLAB_JOB_NAME: Updated README.md for active versions"
 
 # Now there should be no uncommitted changes.
 git diff --exit-code
