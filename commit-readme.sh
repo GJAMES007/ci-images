@@ -1,6 +1,7 @@
 #!/bin/sh
 
-set +ex
+set +e
+set -x
 
 git diff --exit-code
 EXIT_CODE=$?
