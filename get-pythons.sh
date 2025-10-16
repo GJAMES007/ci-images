@@ -43,7 +43,6 @@ get_install () {
 # Install tagged Python releases.
 while read ver; do
     get_install $ver
-    break
 done <versions.txt
 
 

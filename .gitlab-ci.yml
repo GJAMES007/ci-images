@@ -6,6 +6,7 @@ stages:
     - build
     - test
     - release
+    - readme
 
 variables:
     # Use TLS https://docs.gitlab.com/ee/ci/docker/using_docker_build.html#tls-enabled
@@ -20,6 +21,7 @@ before_script:
 
 build-active:
     stage: build
+    needs: ["sync-readme"]
     script:
         - docker build . --pull -t ${CONTAINER_ACTIVE_TEST}
         - docker push ${CONTAINER_ACTIVE_TEST}
@@ -46,14 +48,11 @@ release-image:
         - main
 
 sync-readme:
-    stage: test
-    needs: []
-    services: []
-    before_script: []
+    stage: readme
     image: python:alpine
     script:
         - apk add git
         - pip install packaging
         - ./get_versions.py
         - ./sync_readme.py
-        - git diff --exit-code
+        - ./commit-readme.sh
