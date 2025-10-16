@@ -15,9 +15,20 @@ fi
 
 
 echo "There are uncommitted changes!"
+
+# Cancel current pipeline.  We'll eventually restart it.
+curl -s --request POST \
+  --header "PRIVATE-TOKEN: $CI_JOB_TOKEN" \
+  "$CI_API_V4_URL/projects/$CI_PROJECT_ID/pipelines/$CI_PIPELINE_ID/cancel"
+
+
 git config --global user.email "$GITLAB_USER_EMAIL"
 git config --global user.name "$GITLAB_USER_NAME"
 git add README.md
-git commit -m"Updated README.md file from $JOB_NAME CI job"
+git commit -m "Updated README.md file from $JOB_NAME CI job"
 
+# Now there should be no uncommitted changes.
 git diff --exit-code
+
+# Push the changes to the MR branch.  This should trigger the pipeline to restart.
+git push "https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" "HEAD:${CI_COMMIT_REF_NAME}"
