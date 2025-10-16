@@ -3,10 +3,10 @@ services:
     - docker:dind
 
 stages:
+    - readme
     - build
     - test
     - release
-    - readme
 
 variables:
     # Use TLS https://docs.gitlab.com/ee/ci/docker/using_docker_build.html#tls-enabled
