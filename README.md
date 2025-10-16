@@ -12,12 +12,12 @@ available:
 <!-- BEGIN VERSIONS -->
 
 * [Python 3.15.0a1](https://www.python.org/downloads/release/python-3150a1/)
-* [Python 3.14.0](https://www.python.org/downloads/release/python-3140/)
+* [Python 3.14.0](https://www.python.org/downloads/release/python-314/)
 * [Python 3.13.9](https://www.python.org/downloads/release/python-3139/)
 * [Python 3.12.12](https://www.python.org/downloads/release/python-31212/)
 * [Python 3.11.14](https://www.python.org/downloads/release/python-31114/)
 * [Python 3.10.19](https://www.python.org/downloads/release/python-31019/)
-* [Python 3.9.24](https://www.python.org/downloads/release/python-3924/)
+* [Python 3.9.24](https://www.python.org/downloads/release/python-3924)
 
 <!-- END VERSIONS -->
 
