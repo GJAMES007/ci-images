@@ -3,12 +3,11 @@
 This is an official Docker image containing various stable and in-development
 Python releases.  It is based on [Ubuntu 24.04 LTS](http://releases.ubuntu.com/24.04/).
 
-The `active` (a.k.a. `main`) image contains all of the currently maintained
-versions of Python. None of the [EOL'd](https://endoflife.date/python)
-versions are built or are available for testing purposes. Note that we
+The `active` (a.k.a. `main`) image contains all of the currently maintained versions of Python. None of the
+[EOL'd](https://endoflife.date/python) versions are built or are available for testing purposes. Note that we
 recommend against using `main` as it may soon be
-[deprecated](https://gitlab.com/python-devs/ci-images/-/issues/20).  These are
-the current versions that are available:
+[deprecated](https://gitlab.com/python-devs/ci-images/-/issues/20).  These are the current versions that are
+available:
 
 <!-- BEGIN VERSIONS -->
 
