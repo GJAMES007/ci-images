@@ -3,6 +3,7 @@ services:
     - docker:dind
 
 stages:
+    - readme
     - build
     - test
     - release
@@ -20,6 +21,7 @@ before_script:
 
 build-active:
     stage: build
+    needs: ["sync-readme"]
     script:
         - docker build . --pull -t ${CONTAINER_ACTIVE_TEST}
         - docker push ${CONTAINER_ACTIVE_TEST}
@@ -35,6 +37,7 @@ test-active:
 
 release-image:
     stage: release
+    needs: ["test-active"]
     script:
         - docker pull $CONTAINER_ACTIVE_TEST
         - docker tag $CONTAINER_ACTIVE_TEST $CONTAINER_ACTIVE_IMAGE
@@ -43,3 +46,15 @@ release-image:
         - docker push $CONTAINER_MAIN_IMAGE
     only:
         - main
+
+sync-readme:
+    stage: readme
+    image: python:alpine
+    before_script:
+        - echo "Checking the README.md versions"
+    script:
+        - apk add git curl
+        - pip install packaging
+        - ./get_versions.py
+        - ./sync_readme.py
+        - ./commit-readme.sh

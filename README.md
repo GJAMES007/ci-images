@@ -3,26 +3,23 @@
 This is an official Docker image containing various stable and in-development
 Python releases.  It is based on [Ubuntu 24.04 LTS](http://releases.ubuntu.com/24.04/).
 
-The `active` (a.k.a. `main`) image contains all of the currently maintained
-versions of Python. None of the [EOL'd](https://endoflife.date/python)
-versions are built or are available for testing purposes. Note that we
+The `active` (a.k.a. `main`) image contains all of the currently maintained versions of Python. None of the
+[EOL'd](https://endoflife.date/python) versions are built or are available for testing purposes. Note that we
 recommend against using `main` as it may soon be
-[deprecated](https://gitlab.com/python-devs/ci-images/-/issues/20).  These are
-the current versions that are available:
+[deprecated](https://gitlab.com/python-devs/ci-images/-/issues/20).  These are the current versions that are
+available:
 
-<!---
-It would be great if we could create this list dynamically, since it's the we already auto-detect the active
-versions from the git tags.  For now, when new versions come out, I just edit this list manually, using the
-GitLab web UI.
---->
+<!-- BEGIN VERSIONS -->
 
 * [Python 3.15.0a1](https://www.python.org/downloads/release/python-3150a1/)
-* [Python 3.14.0](https://www.python.org/downloads/release/python-314/)
+* [Python 3.14.0](https://www.python.org/downloads/release/python-3140/)
 * [Python 3.13.9](https://www.python.org/downloads/release/python-3139/)
 * [Python 3.12.12](https://www.python.org/downloads/release/python-31212/)
 * [Python 3.11.14](https://www.python.org/downloads/release/python-31114/)
 * [Python 3.10.19](https://www.python.org/downloads/release/python-31019/)
-* [Python 3.9.24](https://www.python.org/downloads/release/python-3924)
+* [Python 3.9.24](https://www.python.org/downloads/release/python-3924/)
+
+<!-- END VERSIONS -->
 
 # Python executables
 
