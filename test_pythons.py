@@ -14,6 +14,8 @@ testables = {
 }
 
 
+# This runs inside the container so by then the local file versions.txt will have been moved into
+# /usr/local/bin in the docker image.
 with open('/usr/local/bin/versions.txt', encoding='utf-8') as fp:
     # Each line will contain either one entry, in which case that's the exact
     # version and series to use, or two lines where the first word is the
