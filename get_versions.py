@@ -17,7 +17,7 @@ from packaging import version as pkg_version
 
 
 # For production.
-SERIES = ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
+SERIES = ['3.10', '3.11', '3.12', '3.13', '3.14']
 
 # Versions which are in pre-release phase, but for which at least one tag (likely a0) has been
 # created.  Before the first tag, enable the git build recipe in get-pythons.sh.  Be sure to disable
