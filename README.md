@@ -17,7 +17,6 @@ available:
 * [Python 3.12.12](https://www.python.org/downloads/release/python-31212/)
 * [Python 3.11.14](https://www.python.org/downloads/release/python-31114/)
 * [Python 3.10.19](https://www.python.org/downloads/release/python-31019/)
-* [Python 3.9.24](https://www.python.org/downloads/release/python-3924/)
 
 <!-- END VERSIONS -->
 
