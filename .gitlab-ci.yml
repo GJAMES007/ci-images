@@ -53,8 +53,8 @@ sync-readme:
     before_script:
         - echo "Checking the README.md versions"
     script:
-        - apk add git curl
-        - pip install packaging
+        - apk add git curl jq
+        - curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="/usr/local/bin" sh
         - ./get_versions.py
         - ./sync_readme.py
         - ./commit-readme.sh
