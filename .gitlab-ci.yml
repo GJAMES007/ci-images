@@ -54,7 +54,6 @@ sync-readme:
         - echo "Checking the README.md versions"
     script:
         - apk add git curl
-        - pip install packaging
         - ./get_versions.py
         - ./sync_readme.py
         - ./commit-readme.sh
