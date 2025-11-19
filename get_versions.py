@@ -1,4 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --quiet
+
+# /// script
+# requires-python = ">= 3.13"
+# dependencies = [
+#   "packaging",
+# ]
+# ///
 
 """Get the active Python versions from the repo's git tags.
 
@@ -16,15 +23,9 @@ from operator import itemgetter
 from packaging import version as pkg_version
 
 
-# For production.
-SERIES = ['3.10', '3.11', '3.12', '3.13', '3.14']
-
-# Versions which are in pre-release phase, but for which at least one tag (likely a0) has been
-# created.  Before the first tag, enable the git build recipe in get-pythons.sh.  Be sure to disable
-# that before enabling PRE_RELEASE.  Also check the test_pythons.py script.
-
-PRE_RELEASE = '3.15.0a1'
-#PRE_RELEASE = None
+# All active versions, including pre-release versions for which at least one tag exists.  Before the
+# first tag, enable the git build recipe in get-pythons.sh.  Also check the test_pythons.py script.
+SERIES = ['3.10', '3.11', '3.12', '3.13', '3.14', '3.15']
 
 # For testing.
 #SERIES = ['3.14']
@@ -84,10 +85,6 @@ def main():
     gh_response = get_tags_from_github()
     all_versions = get_version_from_tags(gh_response)
     latest_versions = get_latest_version(all_versions)
-    if PRE_RELEASE:
-        version = pkg_version.parse(PRE_RELEASE)
-        latest_versions[f'{version.major}.{version.minor}'] = version
-
     version_eols = get_version_eols()
 
     today = date.today()

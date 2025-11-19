@@ -1,4 +1,11 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --quiet
+
+# /// script
+# requires-python = ">= 3.13"
+# dependencies = [
+#   "packaging",
+# ]
+# ///
 
 """Synchronize the README.md with the list of active versions.
 
