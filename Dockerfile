@@ -33,13 +33,13 @@ RUN apt -qq -o=Dpkg::Use-Pty=0 update && \
     # Remove apt's lists to make the image smaller.
     rm -rf /var/lib/apt/lists/*
 
-# Get and install all versions of Python.
-RUN ./usr/local/bin/get_versions.py && ./usr/local/bin/get-pythons.sh > /dev/null
-RUN mv versions.txt /usr/local/bin/versions.txt
-
 # Install uv into /usr/local for convenience: https://docs.astral.sh/uv/
 WORKDIR /tmp
 RUN curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="/usr/local/bin" sh
+
+# Get and install all versions of Python.
+RUN ./usr/local/bin/get_versions.py && ./usr/local/bin/get-pythons.sh > /dev/null
+RUN mv versions.txt /usr/local/bin/versions.txt
 
 # Switch to runner user and set the workdir.
 USER runner
