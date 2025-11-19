@@ -17,7 +17,7 @@ fi
 echo "There are uncommitted changes!"
 
 # Cancel current pipeline.  We'll eventually restart it.
-curl --fail --max-time 10 \
+curl -sS --fail --max-time 10 \
      --request POST \
      --header "PRIVATE-TOKEN: $PIPELINE_TOKEN" \
      "$CI_API_V4_URL/projects/$CI_PROJECT_ID/pipelines/$CI_PIPELINE_ID/cancel" \
