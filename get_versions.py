@@ -1,4 +1,10 @@
-#!/usr/bin/env -S uv run --quiet
+#!/bin/sh
+'''exec' uv run --quiet "$0" "$@"
+' '''
+
+# The above exec is weird because Alpine's /usr/bin/env doesn't support the -S option, and the code
+# above is the most portable way to implement running this in uv.  We want this script to be
+# runnable on macOS, Ubuntu, and Alpine, even though we use the latter in GitLab's CI.
 
 # /// script
 # requires-python = ">= 3.13"
