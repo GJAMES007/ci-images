@@ -40,4 +40,5 @@ git push \
 curl -sS --fail -X POST \
      --header "PRIVATE-TOKEN: $PIPELINE_TOKEN" \
      "$CI_API_V4_URL/projects/$CI_PROJECT_ID/pipeline" \
-     -F "ref=$CI_COMMIT_REF_NAME"
+     -F "ref=$CI_COMMIT_REF_NAME" \
+     | jq
