@@ -53,7 +53,7 @@ sync-readme:
     before_script:
         - echo "Checking the README.md versions"
     script:
-        - apk add git curl
+        - apk add git curl uv
         - ./get_versions.py
         - ./sync_readme.py
         - ./commit-readme.sh
