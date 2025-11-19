@@ -4,6 +4,8 @@ LABEL python.ci-image.authors="Barry Warsaw <barry@python.org>"
 ARG SERIES
 ENV SERIES=${SERIES}
 
+ENV PATH="/usr/local/bin:$PATH"
+
 # Enable source repositories so we can use `apt build-dep` to get all required
 # build dependencies.
 RUN sed -i 's/^Types: deb$/Types: deb deb-src/' /etc/apt/sources.list.d/ubuntu.sources
