@@ -26,12 +26,12 @@ RUN useradd runner --create-home && \
 
 # Use a new layer here so that these static changes are cached from above
 # layer.  Update Ubuntu and install the build-deps.
-RUN apt -qq -o=Dpkg::Use-Pty=0 update && \
-    apt -qq -o=Dpkg::Use-Pty=0 -y dist-upgrade && \
+RUN apt-get -qq -o=Dpkg::Use-Pty=0 update && \
+    apt-get -qq -o=Dpkg::Use-Pty=0 -y dist-upgrade && \
     # Use python3.12 build-deps for Ubuntu 24.04
-    apt -qq -o=Dpkg::Use-Pty=0 build-dep -y python3.12 && \
-    apt -qq -o=Dpkg::Use-Pty=0 install -y python3-pip python3-venv pipx && \
-    apt -qq -o=Dpkg::Use-Pty=0 install -y wget unzip git jq curl && \
+    apt-get -qq -o=Dpkg::Use-Pty=0 build-dep -y python3.12 && \
+    apt-get -qq -o=Dpkg::Use-Pty=0 install -y python3-pip python3-venv pipx && \
+    apt-get -qq -o=Dpkg::Use-Pty=0 install -y wget unzip git jq curl && \
     # Remove apt's lists to make the image smaller.
     rm -rf /var/lib/apt/lists/*
 
@@ -40,7 +40,7 @@ WORKDIR /tmp
 RUN curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="/usr/local/bin" sh
 
 # Get and install all versions of Python.
-RUN ./usr/local/bin/get_versions.py && ./usr/local/bin/get-pythons.sh > /dev/null
+RUN /usr/local/bin/get_versions.py && /usr/local/bin/get-pythons.sh > /dev/null
 RUN mv versions.txt /usr/local/bin/versions.txt
 
 # Switch to runner user and set the workdir.
